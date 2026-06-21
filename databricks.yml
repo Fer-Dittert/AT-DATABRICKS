@@ -1,0 +1,19 @@
+bundle:
+  name: ecodrive_databricks_bundle
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+
+    workspace:
+      host: https://dbc-f9db1b6c-e8d6.cloud.databricks.com
+
+  prod:
+    mode: production
+
+    workspace:
+      host: https://dbc-f9db1b6c-e8d6.cloud.databricks.com

@@ -1,0 +1,33 @@
+resources:
+  jobs:
+
+    ecodrive_workflow_fase2:
+
+      name: ecodrive_workflow_fase2_bundle
+
+      tasks:
+
+        - task_key: run_dlt_pipeline
+
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.ecodrive_dlt_medallion.id}
+
+        - task_key: train_model_placeholder
+
+          depends_on:
+            - task_key: run_dlt_pipeline
+
+          run_if: ALL_SUCCESS
+
+          notebook_task:
+            notebook_path: ../notebooks/02_train_model_placeholder.py
+
+        - task_key: generate_report
+
+          depends_on:
+            - task_key: train_model_placeholder
+
+          run_if: ALL_SUCCESS
+
+          notebook_task:
+            notebook_path: ../notebooks/03_generate_report.py

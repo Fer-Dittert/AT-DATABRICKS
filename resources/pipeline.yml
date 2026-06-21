@@ -1,0 +1,12 @@
+resources:
+  pipelines:
+    ecodrive_dlt_medallion:
+      name: ecodrive_dlt_medallion_bundle
+      catalog: ecodrive_lakehouse
+      target: 03_silver
+      development: true
+      serverless: true
+
+      libraries:
+        - file:
+            path: ../src/my_transformation_ecodrive_dlt.py
